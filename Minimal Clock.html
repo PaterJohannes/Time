@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+<title>Horloge</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body { margin:0; min-height:100dvh; display:grid; place-items:center; background:white; color:#2459ac;  }
+main { width:min(90vw,75vh,600px); text-align:center; }
+svg { display:block; width:100%; }
+</style>
+
+</head>
+
+
+<body><main>
+
+<svg viewBox="-115 -115 230 230">
+<g fill="none" stroke="currentColor" stroke-width=".45">
+<circle r="100"/>
+<g id="ticks"></g>
+<line id="hours" y2="-53" stroke-width=".85"/>
+<line id="minutes" y2="-82" stroke-width=".65"/>
+<line id="seconds" y1="12" y2="-105" stroke-width=".4"/>
+</g><circle r="1.3" fill="currentColor"/>
+
+
+</svg></main>
+
+<script>
+const ticks=document.getElementById('ticks');
+for(let i=0;i<60;i++){
+ const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+ l.setAttribute('y1',-100);
+ l.setAttribute('y2',i%5===0?-93:-97);
+ l.setAttribute('transform',`rotate(${i*6})`);
+ ticks.appendChild(l);
+}
+function update(){
+ const d=new Date();
+ const s=d.getSeconds();
+ const m=d.getMinutes()+(s+d.getMilliseconds()/1000)/60;
+ const h=d.getHours()%12+m/60;
+ document.getElementById('hours').setAttribute('transform',`rotate(${h*30})`);
+ document.getElementById('minutes').setAttribute('transform',`rotate(${m*6})`);
+ document.getElementById('seconds').setAttribute('transform',`rotate(${s*6})`);
+ requestAnimationFrame(update);
+}
+update();
+</script></body></html>
